@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bloom & Petal — Hand-tied Bouquets & Same-Day Delivery</title>
+<meta name="description" content="A neighborhood floral studio crafting seasonal bouquets, wedding florals & weekly subscriptions. Same-day delivery citywide." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand"><span>Bloom</span><span class="amp">&amp;</span><span>Petal</span></a>
+    <nav class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#about">About</a>
+      <a href="#subscriptions">Subscriptions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-cart" aria-label="Cart" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cart-badge" style="display:none">0</span>
+      </button>
+      <a href="#shop" class="btn btn-primary nav-cta">Order Now</a>
+      <button class="nav-burger" aria-label="Menu" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#shop" onclick="document.getElementById('mobile-menu').classList.remove('open')">Shop</a>
+    <a href="#occasions" onclick="document.getElementById('mobile-menu').classList.remove('open')">Occasions</a>
+    <a href="#about" onclick="document.getElementById('mobile-menu').classList.remove('open')">About</a>
+    <a href="#subscriptions" onclick="document.getElementById('mobile-menu').classList.remove('open')">Subscriptions</a>
+    <a href="#contact" onclick="document.getElementById('mobile-menu').classList.remove('open')">Contact</a>
+    <a href="#shop" class="btn btn-primary" onclick="document.getElementById('mobile-menu').classList.remove('open')">Order Now</a>
+  </div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-pill">
+        <svg class="icon" style="color:var(--rose-deep)" viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Same-Day Delivery across the city
+      </span>
+      <h1>Flowers, <em>arranged</em><br/>for the moments<br/>that matter.</h1>
+      <p class="lead">A neighborhood floral studio crafting seasonal bouquets, bespoke wedding work, and weekly subscriptions — designed by hand, delivered with care.</p>
+      <div class="hero-ctas">
+        <a href="#shop" class="btn btn-primary">Shop Bouquets
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#subscriptions" class="btn btn-outline">Start a Subscription</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>2,400+</dt><dd>Happy clients</dd></div>
+        <div><dt>16 yrs</dt><dd>In bloom</dd></div>
+        <div><dt>4.9★</dt><dd>Avg. review</dd></div>
+      </dl>
+    </div>
+    <div class="hero-mosaic">
+      <div class="tile t1"><img src="images/hero-main.jpg" alt="Hand-tied seasonal bouquet" /></div>
+      <div class="tile t2"><img src="images/hero-2.jpg" alt="Florist hands tying twine" loading="lazy" /></div>
+      <div class="tile t3"><img src="images/hero-3.jpg" alt="Pink garden roses in vase" loading="lazy" /></div>
+      <div class="hero-pulse"><span class="dot"></span> Cut fresh this morning</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== MARQUEE ============== -->
+<div class="marquee-bar">
+  <div class="marquee" id="marquee"></div>
+</div>
+
+<!-- ============== SHOP ============== -->
+<section id="shop">
+  <div class="container">
+    <div class="row-between">
+      <div class="section-head">
+        <p class="eyebrow">The Shop</p>
+        <h2>This week in the studio</h2>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="all">All</button>
+        <button class="tab" data-cat="bouquets">Bouquets</button>
+        <button class="tab" data-cat="arrangements">Arrangements</button>
+        <button class="tab" data-cat="wedding">Wedding</button>
+        <button class="tab" data-cat="plants">Plants</button>
+      </div>
+    </div>
+    <div class="product-grid" id="products"></div>
+  </div>
+</section>
+
+<!-- ============== OCCASIONS ============== -->
+<section id="occasions" class="bg-cream">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Shop by Occasion</p>
+      <h2>For every chapter, a bloom.</h2>
+    </div>
+    <div class="occ-grid">
+      <a href="#shop" class="occ"><svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg><div><h3>Wedding</h3><p class="blurb">Shop the collection →</p></div><span class="glow"></span></a>
+      <a href="#shop" class="occ"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21V11H4v10z"/><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 3v4"/><path d="M8 3v4"/><path d="M16 3v4"/></svg><div><h3>Birthday</h3><p class="blurb">Shop the collection →</p></div><span class="glow"></span></a>
+      <a href="#shop" class="occ"><svg class="icon" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><div><h3>Anniversary</h3><p class="blurb">Shop the collection →</p></div><span class="glow"></span></a>
+      <a href="#shop" class="occ"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2a4 4 0 0 1 4 4c0 1.5-1 3-2 4M12 2a4 4 0 0 0-4 4c0 1.5 1 3 2 4M22 12a4 4 0 0 1-4 4c-1.5 0-3-1-4-2M2 12a4 4 0 0 0 4 4c1.5 0 3-1 4-2M12 22a4 4 0 0 1-4-4c0-1.5 1-3 2-4M12 22a4 4 0 0 0 4-4c0-1.5-1-3-2-4"/></svg><div><h3>Sympathy</h3><p class="blurb">Shop the collection →</p></div><span class="glow"></span></a>
+      <a href="#shop" class="occ"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><div><h3>Corporate</h3><p class="blurb">Shop the collection →</p></div><span class="glow"></span></a>
+      <a href="#shop" class="occ"><svg class="icon" viewBox="0 0 24 24"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5S14 8 12 8"/></svg><div><h3>Baby</h3><p class="blurb">Shop the collection →</p></div><span class="glow"></span></a>
+      <a href="#shop" class="occ"><svg class="icon" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><div><h3>Graduation</h3><p class="blurb">Shop the collection →</p></div><span class="glow"></span></a>
+      <a href="#shop" class="occ"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10l-5 3.5L16.5 20 12 16.8 7.5 20 9 13.5 4 10l6.1-1.2z"/></svg><div><h3>Just Because</h3><p class="blurb">Shop the collection →</p></div><span class="glow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ABOUT ============== -->
+<section id="about" class="bg-charcoal about">
+  <div class="container about-grid">
+    <div class="about-img"><img src="images/about-studio.jpg" alt="Bloom & Petal studio" loading="lazy" /></div>
+    <div>
+      <p class="eyebrow eyebrow-soft">Our Story</p>
+      <h2>A studio built on <em style="color:var(--rose-soft)">slow craft</em> and seasonal stems.</h2>
+      <p style="margin-top:20px;line-height:1.7">Bloom &amp; Petal opened in 2009 above a coffee roastery on Lyon Street. Sixteen years later we still cut, condition and arrange every stem in the same studio — only now there are eight of us, a small fleet of delivery vans, and a notebook full of brides and birthdays we've been lucky enough to flower.</p>
+      <ul class="pillars">
+        <li><svg class="icon" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.96A8 8 0 0 1 21 12a7 7 0 0 1-7 7"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg><h4>Sourced seasonally</h4><p>We work with local growers whenever the season allows.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg><h4>Made by hand</h4><p>Every stem placed individually, never mass-assembled.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><h4>Delivered with care</h4><p>Climate-controlled vans and same-day windows.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="M2 15l6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.7 2.7 0 0 0 18.4 3c-.9 0-1.5.4-2.4 1.2-.9-.8-1.5-1.2-2.4-1.2A2.7 2.7 0 0 0 11 5.8c0 1.1.8 2 1.5 2.7L16 12l3.5-3.5z"/></svg><h4>A small team</h4><p>Eight florists who know your name and your vase.</p></li>
+      </ul>
+      <a href="#contact" class="btn btn-ivory" style="margin-top:40px">Meet the team</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SERVICES ============== -->
+<section>
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Services</p><h2>More than a bouquet.</h2></div>
+    <div class="services-grid">
+      <div class="service"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></span><h3>Wedding Florals</h3><p>From an intimate elopement bouquet to full ceremony installations — we work with you from first sketch to last petal.</p><a href="#contact">Book a consult →</a></div>
+      <div class="service"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10l-5 3.5L16.5 20 12 16.8 7.5 20 9 13.5 4 10l6.1-1.2z"/></svg></span><h3>Event Design</h3><p>Dinners, launches, openings. We design florals and tablescapes that hold the room together.</p><a href="#contact">Plan an event →</a></div>
+      <div class="service"><span class="ico"><svg class="icon" viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><h3>Same-Day Delivery</h3><p>Order before 1pm and we'll deliver across the city the same afternoon, gift-noted and beautifully wrapped.</p><a href="#contact">Send flowers →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SUBSCRIPTIONS ============== -->
+<section id="subscriptions" class="bg-cream">
+  <div class="container">
+    <div class="section-head" style="text-align:center;margin:0 auto">
+      <p class="eyebrow">Subscriptions</p>
+      <h2>Flowers, on a quiet schedule.</h2>
+      <p style="margin-top:16px;color:var(--muted)">A new arrangement of in-season stems delivered to your door. Pause, skip or cancel whenever you like.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Blossom</h3><p class="blurb">A small weekly joy.</p>
+        <div class="price">$49<small>/mo</small></div>
+        <ul>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>A petite seasonal bouquet</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Bi-weekly delivery</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Free vase on first order</li>
+        </ul>
+        <button class="btn btn-primary">Start Blossom</button>
+      </div>
+      <div class="tier featured">
+        <span class="pop">Most Popular</span>
+        <h3>Garden</h3><p class="blurb">Our most-loved size.</p>
+        <div class="price">$79<small>/mo</small></div>
+        <ul>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>A full seasonal bouquet</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Weekly delivery</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Pause or skip anytime</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>10% off shop orders</li>
+        </ul>
+        <button class="btn btn-ivory">Start Garden</button>
+      </div>
+      <div class="tier">
+        <h3>Luxe</h3><p class="blurb">A statement, every week.</p>
+        <div class="price">$139<small>/mo</small></div>
+        <ul>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Premium designer bouquet</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Weekly delivery</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Priority same-day</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>20% off shop orders</li>
+        </ul>
+        <button class="btn btn-primary">Start Luxe</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== GALLERY ============== -->
+<section>
+  <div class="container">
+    <div class="row-between">
+      <div class="section-head"><p class="eyebrow">Portfolio</p><h2>Recent work.</h2></div>
+      <a href="#contact" style="color:var(--rose-deep);font-size:.88rem">Commission a piece →</a>
+    </div>
+    <div class="gallery">
+      <div class="g tall"><img src="images/product-5.jpg" alt="Bridal cascade" loading="lazy" /></div>
+      <div class="g"><img src="images/product-1.jpg" alt="Peony bouquet" loading="lazy" /></div>
+      <div class="g"><img src="images/hero-2.jpg" alt="Florist hands" loading="lazy" /></div>
+      <div class="g"><img src="images/product-2.jpg" alt="Wild garden bouquet" loading="lazy" /></div>
+      <div class="g tall"><img src="images/hero-3.jpg" alt="Pink roses" loading="lazy" /></div>
+      <div class="g"><img src="images/product-3.jpg" alt="Ivory rose arrangement" loading="lazy" /></div>
+      <div class="g"><img src="images/product-4.jpg" alt="Sunlit tulips" loading="lazy" /></div>
+      <div class="g"><img src="images/about-studio.jpg" alt="Studio scene" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TESTIMONIALS ============== -->
+<section class="bg-cream">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Kind Words</p><h2>From the people we flower for.</h2></div>
+    <div class="reviews">
+      <figure class="review">
+        <div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg></div>
+        <blockquote>"Our wedding florals were a dream — the cascading bouquet still makes me cry every time I see the photos. Worth every penny."</blockquote>
+        <figcaption><div class="name">Amelia R.</div><div class="role">Bride, June 2025</div></figcaption>
+      </figure>
+      <figure class="review">
+        <div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg></div>
+        <blockquote>"I've sent the Garden subscription to my mum for two years now. She texts me a photo of every bouquet. Never a dud."</blockquote>
+        <figcaption><div class="name">Daniel K.</div><div class="role">Subscriber</div></figcaption>
+      </figure>
+      <figure class="review">
+        <div class="stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 17 14 19 22 12 17 5 22 7 14 2 9 9 9"/></svg></div>
+        <blockquote>"Bloom & Petal is the only studio I trust for last-minute installations. They show up early, beautifully, every time."</blockquote>
+        <figcaption><div class="name">Priya S.</div><div class="role">Event planner</div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============== DELIVERY ============== -->
+<section>
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">Delivery</p><h2>From our table to their door.</h2></div>
+    <ol class="steps">
+      <li class="step"><span class="num">01</span><svg class="icon" viewBox="0 0 24 24"><path d="M12 2v6"/><circle cx="12" cy="14" r="6"/></svg><h3>Choose your stems</h3><p>Pick a bouquet, arrangement, or custom request.</p></li>
+      <li class="step"><span class="num">02</span><svg class="icon" viewBox="0 0 24 24"><path d="M16 16l2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0"/></svg><h3>We design & wrap</h3><p>Hand-tied in our studio, with a personal note.</p></li>
+      <li class="step"><span class="num">03</span><svg class="icon" viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><h3>Out for delivery</h3><p>Climate-controlled vans, scheduled to your window.</p></li>
+      <li class="step"><span class="num">04</span><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><h3>Doorstep joy</h3><p>Photo-confirmed delivery, every time.</p></li>
+    </ol>
+    <div class="zones">
+      <table>
+        <thead><tr><th>Zone</th><th>Delivery window</th><th class="fee">Fee</th></tr></thead>
+        <tbody>
+          <tr><td class="zone">City core</td><td>9am – 6pm, daily</td><td class="fee">$8</td></tr>
+          <tr><td class="zone">Inner suburbs</td><td>10am – 6pm, daily</td><td class="fee">$12</td></tr>
+          <tr><td class="zone">Outer suburbs</td><td>Mon – Sat, by 5pm</td><td class="fee">$18</td></tr>
+          <tr><td class="zone">Same-day cutoff</td><td>Order by 1pm</td><td class="fee">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CONTACT ============== -->
+<section id="contact" class="bg-charcoal contact">
+  <div class="container contact-grid">
+    <div>
+      <p class="eyebrow eyebrow-soft">Contact</p>
+      <h2>Visit the studio, or send us a note.</h2>
+      <p class="lead">For weddings and events, we recommend booking a consultation at least three months ahead. For shop orders, just call.</p>
+      <ul class="info">
+        <li><svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><div>142 Lyon Street, Studio 3</div><div class="sub">Open Tue–Sat, walk-ins welcome</div></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div>(415) 555-0182</div></li>
+        <li><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><div>hello@bloomandpetal.co</div></li>
+        <li><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><div>Tue – Fri, 9am – 6pm</div><div>Sat, 9am – 4pm</div><div class="sub">Closed Sun &amp; Mon</div></div></li>
+      </ul>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      </div>
+    </div>
+    <form class="contact-form" id="contact-form" onsubmit="return submitContact(event)">
+      <h3>Send an enquiry</h3>
+      <p class="desc">We reply within one business day.</p>
+      <div class="field"><label>Name</label><input name="name" maxlength="100" required></div>
+      <div class="field"><label>Email</label><input type="email" name="email" maxlength="255" required></div>
+      <div class="field"><label>Message</label><textarea name="message" rows="5" maxlength="1000" required></textarea></div>
+      <button type="submit" class="btn btn-primary">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="container foot-grid">
+    <div class="foot-brand">
+      <div class="brand"><span>Bloom</span><span class="amp">&amp;</span><span>Petal</span></div>
+      <p>A neighborhood floral studio since 2009. Hand-tied bouquets, weddings &amp; weekly subscriptions.</p>
+    </div>
+    <div class="foot-col"><h4>Shop</h4><ul><li><a href="#">Bouquets</a></li><li><a href="#">Arrangements</a></li><li><a href="#">Wedding</a></li><li><a href="#">Plants</a></li><li><a href="#">Gift Cards</a></li></ul></div>
+    <div class="foot-col"><h4>Studio</h4><ul><li><a href="#">About</a></li><li><a href="#">Press</a></li><li><a href="#">Careers</a></li><li><a href="#">Workshops</a></li></ul></div>
+    <div class="foot-col"><h4>Help</h4><ul><li><a href="#">Delivery</a></li><li><a href="#">Care guide</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><div class="container row"><div>© <span id="yr"></span> Bloom &amp; Petal Floral Co.</div><div class="links"><a href="#">Privacy</a><a href="#">Terms</a></div></div></div>
+</footer>
+
+<a href="#shop" class="fab" id="fab"><svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Cart <span class="badge" id="fab-badge">0</span></a>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Nav scroll
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+window.addEventListener('scroll', onScroll); onScroll();
+
+// Marquee
+const items = ["Same-Day Delivery","Wedding Florals","Weekly Subscriptions","Event Design","Seasonal Bouquets","Corporate Accounts","Sympathy Arrangements","Workshops"];
+document.getElementById('marquee').innerHTML = [...items, ...items].map(i => `<div class="item"><span>${i}</span><span class="star">✦</span></div>`).join('');
+
+// Products
+const products = [
+  {id:1,name:"Blush Peony",cat:"bouquets",price:68,img:"images/product-1.jpg",tag:"Best Seller"},
+  {id:2,name:"Wild Garden",cat:"bouquets",price:72,img:"images/product-2.jpg"},
+  {id:3,name:"Ivory Rose",cat:"arrangements",price:95,img:"images/product-3.jpg"},
+  {id:4,name:"Sunlit Tulips",cat:"bouquets",price:54,img:"images/product-4.jpg",tag:"Seasonal"},
+  {id:5,name:"Bridal Cascade",cat:"wedding",price:240,img:"images/product-5.jpg"},
+  {id:6,name:"Monstera in Terracotta",cat:"plants",price:48,img:"images/product-6.jpg"},
+];
+let activeCat = 'all';
+function renderProducts(){
+  const list = activeCat === 'all' ? products : products.filter(p => p.cat === activeCat);
+  document.getElementById('products').innerHTML = list.map(p => `
+    <article class="product">
+      <div class="img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+        ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+        <button class="add" onclick="addToCart('${p.name}', ${p.price})" aria-label="Add ${p.name} to cart">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="meta"><h3 class="name">${p.name}</h3><span class="price">$${p.price}</span></div>
+    </article>`).join('');
+}
+renderProducts();
+document.querySelectorAll('#tabs .tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('#tabs .tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  activeCat = t.dataset.cat;
+  renderProducts();
+}));
+
+// Cart
+let cart = 0;
+function addToCart(name, price){
+  cart++;
+  document.getElementById('cart-badge').textContent = cart;
+  document.getElementById('cart-badge').style.display = 'inline-flex';
+  document.getElementById('fab-badge').textContent = cart;
+  document.getElementById('fab').classList.add('show');
+  toast(`${name} added to cart`, `$${price}.00`);
+}
+function toast(msg, sub){
+  const wrap = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `${msg}${sub ? `<small>${sub}</small>` : ''}`;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// Contact form
+function submitContact(e){
+  e.preventDefault();
+  const f = e.target;
+  if (!f.name.value.trim() || !f.email.value.trim() || !f.message.value.trim()){
+    toast("Please fill in all fields"); return false;
+  }
+  toast("Thanks! We'll be in touch within a day.");
+  f.reset();
+  return false;
+}
+</script>
+
+</body>
+</html>
